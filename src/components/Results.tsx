@@ -1,4 +1,8 @@
+import { useState } from 'react';
+import { getBestPercent, recordBestPercent } from '../lib/bestScores';
+
 interface Props {
+  subjectId: string;
   subjectName: string;
   score: number;
   total: number;
@@ -6,10 +10,16 @@ interface Props {
   onChangeSubject: () => void;
 }
 
-export default function Results({ subjectName, score, total, onRetry, onChangeSubject }: Props) {
+export default function Results({ subjectId, subjectName, score, total, onRetry, onChangeSubject }: Props) {
   const percent = Math.round((score / total) * 100);
   const message =
     percent >= 80 ? "Excellent work!" : percent >= 50 ? 'Good effort — keep practicing!' : 'Keep at it, you\'ll get there!';
+
+  const [{ bestPercent, isNewBest }] = useState(() => {
+    const isNewBest = recordBestPercent(subjectId, percent);
+    const bestPercent = getBestPercent(subjectId) ?? percent;
+    return { bestPercent, isNewBest };
+  });
 
   return (
     <div className="mx-auto flex max-w-lg flex-col items-center gap-6 px-6 py-24 text-center">
@@ -18,6 +28,13 @@ export default function Results({ subjectName, score, total, onRetry, onChangeSu
       <p className="text-slate-300">
         You scored {score} out of {total}
       </p>
+      {isNewBest ? (
+        <p className="rounded-full bg-emerald-500/10 px-4 py-1 text-sm font-semibold text-emerald-300">
+          New best score!
+        </p>
+      ) : (
+        <p className="text-sm text-slate-400">Best so far: {bestPercent}%</p>
+      )}
       <p className="text-slate-400">{message}</p>
       <div className="mt-4 flex gap-3">
         <button
