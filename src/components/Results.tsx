@@ -6,6 +6,7 @@ import ReviewAnswers from './ReviewAnswers';
 interface Props {
   subjectId: string;
   subjectName: string;
+  timed: boolean;
   questions: Question[];
   answers: number[];
   score: number;
@@ -17,6 +18,7 @@ interface Props {
 export default function Results({
   subjectId,
   subjectName,
+  timed,
   questions,
   answers,
   score,
@@ -43,6 +45,11 @@ export default function Results({
 
   return (
     <div className="mx-auto flex max-w-lg flex-col items-center gap-6 px-6 py-24 text-center">
+      {timed && (
+        <span className="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-slate-400">
+          Mock Exam
+        </span>
+      )}
       <h1 className="text-3xl font-bold text-slate-100">{subjectName} complete</h1>
       <div className="text-6xl font-bold text-amber-400">{percent}%</div>
       <p className="text-slate-300">
