@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import type { Subject } from '../types';
+import { isShapeChoice } from '../types';
+import ShapeIcon from './ShapeIcon';
 
 interface Props {
   subject: Subject;
@@ -52,11 +54,21 @@ export default function Quiz({ subject, onFinish, onExit }: Props) {
 
       <h2 className="text-2xl font-semibold text-slate-100">{question.prompt}</h2>
 
-      <div className="grid gap-3">
+      {question.promptShapes && (
+        <div className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-900/60 p-4">
+          {question.promptShapes.map((shape, i) => (
+            <ShapeIcon key={i} spec={shape} size={48} />
+          ))}
+          <span className="text-2xl font-semibold text-slate-500">?</span>
+        </div>
+      )}
+
+      <div className={`grid gap-3 ${isShapeChoice(question.choices[0]) ? 'grid-cols-2 sm:grid-cols-4' : ''}`}>
         {question.choices.map((choice, i) => {
           const isCorrect = i === question.correctIndex;
           const isChosen = i === selected;
           const revealed = selected !== null;
+          const shapeChoice = isShapeChoice(choice);
 
           let style = 'border-slate-700 bg-slate-800/60 hover:border-slate-500';
           if (revealed && isCorrect) style = 'border-emerald-500 bg-emerald-500/10 text-emerald-300';
@@ -68,9 +80,11 @@ export default function Quiz({ subject, onFinish, onExit }: Props) {
               key={i}
               onClick={() => choose(i)}
               disabled={revealed}
-              className={`rounded-lg border px-4 py-3 text-left text-slate-100 transition ${style}`}
+              className={`rounded-lg border px-4 py-3 transition ${
+                shapeChoice ? 'flex items-center justify-center' : 'text-left text-slate-100'
+              } ${style}`}
             >
-              {choice}
+              {shapeChoice ? <ShapeIcon spec={choice} size={48} /> : choice}
             </button>
           );
         })}
