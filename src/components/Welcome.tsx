@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import LotusEmblem from './LotusEmblem';
+import SaraswatiScene from './SaraswatiScene';
 
 interface Props {
   onComplete: () => void;
@@ -21,7 +21,7 @@ export default function Welcome({ onComplete }: Props) {
 
   return (
     <div className="mx-auto flex max-w-lg flex-col items-center gap-6 px-6 py-16 text-center">
-      <LotusEmblem />
+      <SaraswatiScene />
 
       <div>
         <h1 className="text-2xl font-bold text-slate-100">Saraswati Vandana</h1>
