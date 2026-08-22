@@ -2,10 +2,11 @@ import { useState } from 'react';
 import type { Subject } from '../types';
 import { isShapeChoice } from '../types';
 import ShapeIcon from './ShapeIcon';
+import { getChoiceStyle } from '../lib/choiceStyle';
 
 interface Props {
   subject: Subject;
-  onFinish: (score: number, total: number) => void;
+  onFinish: (score: number, total: number, answers: number[]) => void;
   onExit: () => void;
 }
 
@@ -13,6 +14,7 @@ export default function Quiz({ subject, onFinish, onExit }: Props) {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
+  const [answers, setAnswers] = useState<number[]>([]);
 
   const question = subject.questions[index];
   const isLast = index === subject.questions.length - 1;
@@ -20,6 +22,7 @@ export default function Quiz({ subject, onFinish, onExit }: Props) {
   function choose(choiceIndex: number) {
     if (selected !== null) return;
     setSelected(choiceIndex);
+    setAnswers((a) => [...a, choiceIndex]);
     if (choiceIndex === question.correctIndex) {
       setScore((s) => s + 1);
     }
@@ -27,7 +30,7 @@ export default function Quiz({ subject, onFinish, onExit }: Props) {
 
   function next() {
     if (isLast) {
-      onFinish(score, subject.questions.length);
+      onFinish(score, subject.questions.length, answers);
       return;
     }
     setIndex((i) => i + 1);
@@ -65,15 +68,9 @@ export default function Quiz({ subject, onFinish, onExit }: Props) {
 
       <div className={`grid gap-3 ${isShapeChoice(question.choices[0]) ? 'grid-cols-2 sm:grid-cols-4' : ''}`}>
         {question.choices.map((choice, i) => {
-          const isCorrect = i === question.correctIndex;
-          const isChosen = i === selected;
           const revealed = selected !== null;
           const shapeChoice = isShapeChoice(choice);
-
-          let style = 'border-slate-700 bg-slate-800/60 hover:border-slate-500';
-          if (revealed && isCorrect) style = 'border-emerald-500 bg-emerald-500/10 text-emerald-300';
-          else if (revealed && isChosen && !isCorrect) style = 'border-red-500 bg-red-500/10 text-red-300';
-          else if (revealed) style = 'border-slate-800 bg-slate-800/30 text-slate-500';
+          const style = getChoiceStyle(i === question.correctIndex, i === selected, revealed);
 
           return (
             <button
