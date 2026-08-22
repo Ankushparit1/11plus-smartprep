@@ -1,0 +1,48 @@
+import { useState } from 'react';
+import { subjects } from './data/questions';
+import SubjectSelect from './components/SubjectSelect';
+import Quiz from './components/Quiz';
+import Results from './components/Results';
+
+type Screen =
+  | { name: 'select' }
+  | { name: 'quiz'; subjectId: string }
+  | { name: 'results'; subjectId: string; score: number; total: number };
+
+export default function App() {
+  const [screen, setScreen] = useState<Screen>({ name: 'select' });
+
+  const activeSubject =
+    screen.name !== 'select' ? subjects.find((s) => s.id === screen.subjectId) : undefined;
+
+  return (
+    <div className="min-h-screen bg-slate-950">
+      {screen.name === 'select' && (
+        <SubjectSelect
+          subjects={subjects}
+          onSelect={(subjectId) => setScreen({ name: 'quiz', subjectId })}
+        />
+      )}
+
+      {screen.name === 'quiz' && activeSubject && (
+        <Quiz
+          subject={activeSubject}
+          onFinish={(score, total) =>
+            setScreen({ name: 'results', subjectId: activeSubject.id, score, total })
+          }
+          onExit={() => setScreen({ name: 'select' })}
+        />
+      )}
+
+      {screen.name === 'results' && activeSubject && (
+        <Results
+          subjectName={activeSubject.name}
+          score={screen.score}
+          total={screen.total}
+          onRetry={() => setScreen({ name: 'quiz', subjectId: activeSubject.id })}
+          onChangeSubject={() => setScreen({ name: 'select' })}
+        />
+      )}
+    </div>
+  );
+}
