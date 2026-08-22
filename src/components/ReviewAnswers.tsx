@@ -28,6 +28,7 @@ export default function ReviewAnswers({ questions, answers, onBack }: Props) {
       {wrong.map(({ question, selected }) => (
         <div key={question.id} className="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/50 p-5">
           <h2 className="text-lg font-semibold text-slate-100">{question.prompt}</h2>
+          {selected === -1 && <p className="text-xs text-slate-500">Not answered — time ran out</p>}
 
           {question.promptShapes && (
             <div className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-900/60 p-3">

@@ -1,23 +1,43 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Subject } from '../types';
 import { isShapeChoice } from '../types';
 import ShapeIcon from './ShapeIcon';
 import { getChoiceStyle } from '../lib/choiceStyle';
+import { SECONDS_PER_QUESTION, formatTime } from '../lib/mockExam';
 
 interface Props {
   subject: Subject;
+  timed: boolean;
   onFinish: (score: number, total: number, answers: number[]) => void;
   onExit: () => void;
 }
 
-export default function Quiz({ subject, onFinish, onExit }: Props) {
+export default function Quiz({ subject, timed, onFinish, onExit }: Props) {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
+  const [timeLeft, setTimeLeft] = useState(subject.questions.length * SECONDS_PER_QUESTION);
+  const finishedRef = useRef(false);
 
   const question = subject.questions[index];
   const isLast = index === subject.questions.length - 1;
+
+  useEffect(() => {
+    if (!timed) return;
+    const interval = setInterval(() => setTimeLeft((t) => t - 1), 1000);
+    return () => clearInterval(interval);
+  }, [timed]);
+
+  useEffect(() => {
+    if (timed && timeLeft <= 0 && !finishedRef.current) {
+      finishedRef.current = true;
+      const remaining = subject.questions.length - answers.length;
+      const padded = remaining > 0 ? [...answers, ...Array(remaining).fill(-1)] : answers;
+      onFinish(score, subject.questions.length, padded);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timeLeft]);
 
   function choose(choiceIndex: number) {
     if (selected !== null) return;
@@ -30,6 +50,7 @@ export default function Quiz({ subject, onFinish, onExit }: Props) {
 
   function next() {
     if (isLast) {
+      finishedRef.current = true;
       onFinish(score, subject.questions.length, answers);
       return;
     }
@@ -43,9 +64,16 @@ export default function Quiz({ subject, onFinish, onExit }: Props) {
         <button onClick={onExit} className="hover:text-slate-200">
           ← Change subject
         </button>
-        <span>
-          Question {index + 1} of {subject.questions.length} · Score {score}
-        </span>
+        <div className="flex items-center gap-3">
+          <span>
+            Question {index + 1} of {subject.questions.length} · Score {score}
+          </span>
+          {timed && (
+            <span className={`font-mono font-semibold ${timeLeft <= 30 ? 'text-red-400' : 'text-slate-300'}`}>
+              ⏱ {formatTime(timeLeft)}
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
