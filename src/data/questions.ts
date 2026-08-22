@@ -46,4 +46,117 @@ export const subjects: Subject[] = [
       { id: 'v8', prompt: 'A is taller than B. B is taller than C. Who is shortest?', choices: ['A', 'B', 'C', 'Cannot tell'], correctIndex: 2 },
     ],
   },
+  {
+    id: 'non-verbal-reasoning',
+    name: 'Non-Verbal Reasoning',
+    description: 'Shape sequences, odd-one-out, rotations and patterns',
+    questions: [
+      {
+        id: 'nv1',
+        prompt: 'Which shape completes the sequence?',
+        promptShapes: [
+          { shape: 'circle', fill: '#38bdf8' },
+          { shape: 'square', fill: '#38bdf8' },
+          { shape: 'circle', fill: '#38bdf8' },
+          { shape: 'square', fill: '#38bdf8' },
+        ],
+        choices: [
+          { shape: 'circle', fill: '#38bdf8' },
+          { shape: 'triangle', fill: '#38bdf8' },
+          { shape: 'star', fill: '#38bdf8' },
+          { shape: 'pentagon', fill: '#38bdf8' },
+        ],
+        correctIndex: 0,
+      },
+      {
+        id: 'nv2',
+        prompt: 'Which shape is the odd one out?',
+        choices: [
+          { shape: 'circle', fill: '#fbbf24' },
+          { shape: 'circle', fill: '#fbbf24' },
+          { shape: 'circle', fill: '#fbbf24' },
+          { shape: 'square', fill: '#fbbf24' },
+        ],
+        correctIndex: 3,
+      },
+      {
+        id: 'nv3',
+        prompt: 'Which shape is the odd one out?',
+        choices: [
+          { shape: 'circle', fill: '#f87171' },
+          { shape: 'circle', fill: '#f87171' },
+          { shape: 'circle', fill: '#38bdf8' },
+          { shape: 'circle', fill: '#f87171' },
+        ],
+        correctIndex: 2,
+      },
+      {
+        id: 'nv4',
+        prompt: 'Which shape matches the triangle rotated 90° clockwise?',
+        promptShapes: [{ shape: 'triangle', fill: '#34d399', rotation: 0 }],
+        choices: [
+          { shape: 'triangle', fill: '#34d399', rotation: 90 },
+          { shape: 'triangle', fill: '#34d399', rotation: 45 },
+          { shape: 'triangle', fill: '#34d399', rotation: 180 },
+          { shape: 'triangle', fill: '#34d399', rotation: 270 },
+        ],
+        correctIndex: 0,
+      },
+      {
+        id: 'nv5',
+        prompt: 'Which shape continues the size pattern?',
+        promptShapes: [
+          { shape: 'circle', fill: '#fbbf24', size: 0.4 },
+          { shape: 'circle', fill: '#fbbf24', size: 0.6 },
+          { shape: 'circle', fill: '#fbbf24', size: 0.8 },
+        ],
+        choices: [
+          { shape: 'circle', fill: '#fbbf24', size: 0.6 },
+          { shape: 'circle', fill: '#fbbf24', size: 0.8 },
+          { shape: 'circle', fill: '#fbbf24', size: 1 },
+          { shape: 'circle', fill: '#fbbf24', size: 1.2 },
+        ],
+        correctIndex: 2,
+      },
+      {
+        id: 'nv6',
+        prompt: 'Which shape has one more side than a pentagon?',
+        choices: [
+          { shape: 'square', fill: '#38bdf8' },
+          { shape: 'pentagon', fill: '#38bdf8' },
+          { shape: 'hexagon', fill: '#38bdf8' },
+          { shape: 'triangle', fill: '#38bdf8' },
+        ],
+        correctIndex: 2,
+      },
+      {
+        id: 'nv7',
+        prompt: 'Which shape completes the colour pattern?',
+        promptShapes: [
+          { shape: 'square', fill: '#f87171' },
+          { shape: 'square', fill: '#38bdf8' },
+          { shape: 'square', fill: '#f87171' },
+          { shape: 'square', fill: '#38bdf8' },
+        ],
+        choices: [
+          { shape: 'square', fill: '#f87171' },
+          { shape: 'square', fill: '#34d399' },
+          { shape: 'circle', fill: '#f87171' },
+          { shape: 'star', fill: '#38bdf8' },
+        ],
+        correctIndex: 0,
+      },
+      {
+        id: 'nv8',
+        prompt: 'Which shape is the odd one out?',
+        choices: [
+          { shape: 'triangle', fill: '#fbbf24', rotation: 0 },
+          { shape: 'triangle', fill: '#fbbf24', rotation: 0 },
+          { shape: 'triangle', fill: '#fbbf24', rotation: 180 },
+          { shape: 'triangle', fill: '#fbbf24', rotation: 0 },
+        ],
+        correctIndex: 2,
+      },
+    ],
+  },
 ];
