@@ -36,6 +36,7 @@ export default function App() {
 
       {screen.name === 'results' && activeSubject && (
         <Results
+          subjectId={activeSubject.id}
           subjectName={activeSubject.name}
           score={screen.score}
           total={screen.total}
